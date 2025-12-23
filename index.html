@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamel: Ang Mahiwagang Nilalang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ginamit ang Inter para sa mas modernong font na madaling basahin sa mobile at desktop -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styling - Modern Wiki Look */
+        body {
+            font-family: 'Inter', sans-serif; /* Pinalitan ng Inter ang Roboto */
+            margin: 0;
+            background-color: #f0f4f8; /* Light background */
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* --- LOADING SCREEN STYLES (New Aesthetic) --- */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0f172a; /* Darker, mysterious background */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5em;
+            font-family: 'Merriweather', serif;
+            font-weight: 900;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        /* Aesthetic Icon Container - The Floating Element */
+        .aesthetic-icon-container {
+            width: 80px;
+            height: 80px;
+            background-color: #4ade80; /* Neon Green */
+            border-radius: 50%; /* Circle shape */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: #0f172a; /* Dark text inside the circle */
+            
+            /* Apply the two animations */
+            animation: 
+                float 3s ease-in-out infinite,
+                pulse 1.5s infinite alternate;
+        }
+
+        /* Floating Animation (@keyframes) */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Pulsing Glow Animation (@keyframes) */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px #4ade80, 0 0 20px rgba(74, 222, 128, 0.5); opacity: 0.9; }
+            100% { box-shadow: 0 0 25px #10b981, 0 0 50px #10b981; opacity: 1; }
+        }
+
+        /* Text Label (Ginawang maliit na text, gaya ng gusto ninyo) */
+        .loading-text-label {
+            margin-top: 30px;
+            font-size: 0.9em;
+            letter-spacing: 3px;
+            color: #94a3b8;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            opacity: 0.7;
+        }
+        /* --- END LOADING SCREEN STYLES --- */
+
+
+        /* Content Wrapper Flex */
+        #content-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        nav {
+            width: 280px;
+            background-color: #ffffff;
+            padding: 30px 20px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            border-right: 1px solid #d1d5db; 
+            font-size: 0.95em;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.02);
+            flex-shrink: 0;
+            transition: width 0.3s;
+        }
+
+        nav h1 {
+            font-size: 1.8em;
+            color: #0d9488; 
+            font-family: 'Merriweather', serif;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #0d9488;
+            padding-bottom: 5px;
+        }
+
+        /* List and Link Styles */
+        nav ul { list-style: none; padding: 0; margin-bottom: 25px; }
+        nav ul li { margin-bottom: 8px; padding: 0; }
+        nav ul li.flex { align-items: center; justify-content: space-between; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1e40af; 
+            transition: color 0.2s;
+            cursor: default;
+            flex-grow: 1;
+            margin-right: 8px;
+        }
+        nav ul li a:hover { color: #3b82f6; text-decoration: underline; }
+
+        /* Main Content Area */
+        main {
+            flex-grow: 1;
+            background-color: #ffffff;
+            padding: 40px 5% 60px 5%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Wrapper para limitahan ang lapad ng teksto sa malaking screen */
+        .main-content-wrapper {
+             max-width: 900px;
+             width: 100%;
+        }
+
+        /* Infobox Style */
+        .infobox {
+            float: right;
+            width: 100%;
+            max-width: 300px;
+            border: 1px solid #94a3b8;
+            background-color: #f1f5f9;
+            margin-left: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-size: 0.9em;
+        }
+
+        /* Text Styles */
+        h1#firstHeading { font-family: 'Merriweather', serif; font-size: 2.8em; }
+        p { line-height: 1.7; margin-bottom: 1.8em; text-align: justify; }
+        h2 { font-family: 'Merriweather', serif; font-size: 1.8em; border-bottom: 2px solid #cbd5e1; padding-bottom: 5px; margin-top: 35px; margin-bottom: 15px; }
+        
+        /* Responsive Design for Mobile (small screens) */
+        @media (max-width: 1024px) {
+            #content-wrapper {
+                flex-direction: column;
+            }
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid #d1d5db;
+                padding-top: 15px;
+            }
+            .infobox {
+                float: none;
+                width: 100%;
+                max-width: none;
+                margin: 20px 0 30px 0;
+            }
+            main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING SCREEN - Naka-float at may glow ang icon, maliit na ang text -->
+    <div id="loading-screen">
+        <div class="aesthetic-icon-container">
+            <!-- Icon/Symbol (Simplified for aesthetic, uses an emoji lookalike) -->
+            &#9733; 
+        </div>
+        <!-- UPDATED TEXT HERE: NAGA-LOAD... (Loading...) -->
+        <div class="loading-text-label">NAGA-LOAD...</div>
+    </div>
+
+    <!-- DIALOG MODAL (Only for Jamel Info Button) -->
+    <div id="infoModal" class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4" style="display: none;">
+        <div class="info-modal-content p-6 rounded-xl shadow-2xl w-full max-w-sm text-center">
+            
+            <!-- Red Link Text as requested -->
+            <a href="#" class="text-2xl font-extrabold text-red-600 underline hover:text-red-800 block mb-4">
+                All Girls Are The Same!
+            </a>
+
+            <!-- Close Button (Large touch target for mobile) -->
+            <button onclick="closeModal('infoModal')" class="mt-4 w-full py-3 px-4 bg-orange-500 text-white font-bold rounded-xl text-lg hover:bg-orange-600 transition duration-150">Isara</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div id="content-wrapper" class="hidden"> 
+        <!-- Sidebar Navigation -->
+        <nav>
+            <h1>Jamel Wikipedia</h1>
+            <ul>
+                <li><strong>Mabilisang Link</strong></li>
+                
+                <!-- BUTTON IS THE ONLY INTERACTIVE ELEMENT WITH A DIALOG -->
+                
+                <li class="flex mb-2">
+                    <a href="#" class="text-blue-700 hover:text-blue-500">Pangunahang Pahina</a>
+                    <button onclick="showInfo()" class="px-2 py-0.5 text-xs bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition duration-150 flex-shrink-0">Jamel Info</button>
+                </li>
+                
+                <li class="flex mb-2">
+                    <a href="#" class="text-blue-700 hover:text-blue-500">Talaan ng Nilalaman</a>
+                    <button onclick="showInfo()" class="px-2 py-0.5 text-xs bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition duration-150 flex-shrink-0">Jamel Info</button>
+                </li>
+                
+                <li class="flex mb-2">
+                    <a href="#" class="text-blue-700 hover:text-blue-500">Adbisorya ng Pagdududa</a>
+                    <button onclick="showInfo()" class="px-2 py-0.5 text-xs bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition duration-150 flex-shrink-0">Jamel Info</button>
+                </li>
+                
+                <li class="flex mb-2">
+                    <a href="#" class="text-blue-700 hover:text-blue-500">Jamel Dark Web</a>
+                    <button onclick="showInfo()" class="px-2 py-0.5 text-xs bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition duration-150 flex-shrink-0">Jamel Info</button>
+                </li>
+                
+            </ul>
+            
+            <hr class="my-4 border-gray-300">
+            
+            <ul>
+                <li><strong>Mga Kaugnay na Paksa</strong></li>
+                <li><a href="#">Cryptid Lore (Piksyon)</a></li>
+                <li><a href="#">Pambansang Pabula ng Pilipinas</a></li>
+                <li><a href="#">Hindi Maipaliwanag na Phenomena</a></li>
+            </ul>
+
+            <div class="about-section">
+                <h2 class="text-xl font-extrabold text-green-700 mb-2">Tungkol Dito</h2>
+                <p class="text-green-600">Ginhimo ni: Jerwin Vargas</p>
+                <p class="text-green-600">Nag-request si: Jamel Obsena</p>
+                <p class="mt-2 text-green-700 font-extrabold">Jamel Wikipedia (Admin)</p>
+            </div>
+            
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <div class="main-content-wrapper">
+                <div class="header-section">
+                    <h1 id="firstHeading">Jamel</h1>
+                    <div class="tagline">Mula sa Jamelopedia, ang malayang ensiklopedya.</div>
+                </div>
+
+                <!-- Infobox -->
+                <table class="infobox">
+                    <tr><th colspan="2">Jamel</th></tr>
+                    <tr><td colspan="2" style="text-align:center; padding: 0;">
+                        <div style="height:250px; background:#e0e7ff; display:flex; align-items:center; justify-content:center; border-bottom: 1px solid #94a3b8;">
+                            <span class="text-gray-600 italic">Walang Natagpuang Larawan: Ang Jamel (Tingnan ang Seksyon ng Seryosong Pagdududa)</span>
+                        </div>
+                    </td></tr>
+                    <tr><td><strong>Alternatibong Pangalan:</strong></td><td>Ang Nagliliwanag na Anino, Sentinel 99</td></tr>
+                    <tr><td><strong>Unang Naitala:</strong></td><td>1999 (Ilang Pambansang Ulat)</td></tr>
+                    <tr><td><strong>Pangkalahatang Katangian:</strong></td><td>Hindi mapaliwanag na pagbabago sa kapaligiran.</td></tr>
+                    <tr><td><strong>Lokasyon (Piksyon):</td><td>Mga liblib na bahagi ng Southern Luzon, Pilipinas</td></tr>
+                </table>
+
+                <p>
+                    Ang **Jamel** ay isang piksyon na konsepto na tumutukoy sa isang <a href="#" class="text-blue-700 hover:text-blue-500">Cryptid</a> o hindi maipaliwanag na <a href="#" class="text-blue-700 hover:text-blue-500">environmental anomaly</a> na diumano'y matatagpuan sa iba't ibang liblib na lugar, partikular sa Southern Luzon, Pilipinas. Ang konsepto ay sikat sa mga piksyon na *urban legend* at internet forums, bagamat ang pagkakaroon nito ay lubos na pinagdududahan ng mga siyentipiko.
+                </p>
+                <p>
+                    Ang terminong "Jamel" ay diumano'y nagmula sa isang maling salin ng lumang Tagalog na salita na nangangahulugang "Ang Nagbabantay," ngunit walang matibay na ebidensya ang nagpapatunay sa etimolohiya na ito. Kadalasang inilalarawan ang "Jamel" hindi bilang isang hayop o tao, kundi bilang isang **distortion ng space-time** na nagiging sanhi ng mga kakaibang pangyayari.
+                </p>
+
+                <h2>Mga Piksyon na Obserbasyon at Ulat</h2>
+                <p>
+                    Karamihan sa mga ulat tungkol sa Jamel ay nagaganap sa mga lugar na malapit sa sinaunang gubat o mga lumang bahay na itinayo noong panahon ng Espanyol.
+                </p>
+                <ul class="list-disc ml-8 space-y-2">
+                    <li>**The 1999 Flicker:** Ang pinakaunang piksyon na ulat ay noong 1999, kung saan ang isang lokal na istasyon ng radyo ay biglang nawala sa ere at naglabas ng isang *low-frequency hum* sound sa loob ng 30 segundo.</li>
+                    <li>**Geometric Distortion:** Maraming piksyon na saksi ang nag-uulat ng pagbaluktot (distortion) sa mga linya at anggulo ng mga nakapaligid na bagay kapag nararamdaman ang presensya ng Jamel.</li>
+                    <li>**Emotional Drain:** Ang mga indibidwal na diumano'y nakaranas ng Jamel ay nag-uulat ng matinding pagkaubos ng emosyon (emotional void) at pagkawala ng memorya sa maikling panahon.</li>
+                    <li class="mt-4">
+                        <strong>L**e G**e (Piksyon na Ulat):</strong> Naglalaman ng piksyon na detalye tungkol sa mga pangyayari kung saan ang presensya ni Jamel ay nauugnay sa mga seryosong *mental distress* at *internal conflict* sa mga saksi.
+                    </li>
+                </ul>
+
+                <h2>Seryosong Pagdududa at Paliwanag (Para sa iyong Kaibigan)</h2>
+                <p>
+                    Ang akademikong komunidad at mga eksperto sa agham ay tumitingin sa Jamel bilang isang **klasikong halimbawa ng modernong urban legend** na kumalat sa pamamagitan ng internet.
+                </p>
+                <blockquote class="border-l-4 border-yellow-500 p-3 my-4 bg-yellow-100 text-gray-700">
+                    "Walang anumang mapagkakatiwalaang empirical na ebidensya ang nagpapatunay sa pag-iral ng Jamel. Ang mga ulat ay kadalasang bunga ng pareidolia, maling pagkakakilanlan, o <a href="#" class="text-blue-700 hover:text-blue-500">mass hysteria</a> na pinalakas ng social media at mga creepypasta forums." <br>— Dr. R. Cruz, Piksyon na Antropologo
+                </blockquote>
+                <p>
+                    Ang *low-frequency hum* na iniuugnay sa Jamel ay madalas ding ipinapaliwanag bilang acoustic phenomena o simpleng *power grid anomalies*.
+                </p>
+
+                <h2>Mga Sanggunian (Piksyon)</h2>
+                <ol class="list-decimal ml-8 space-y-1 text-sm text-gray-600">
+                    <li>Anon (2024). "Jamel: Ang Bagong Aswang sa Digital Era." *Philippine Mythology Magazine*.</li>
+                    <li>Cruz, R. (2024). "The Anatomy of a Cryptid Hoax: The Case of Jamel." *Journal of Skeptical Research (Fictional)*.</li>
+                </ol>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // FUNCTIONALITY: Modal control
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex'; 
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none'; 
+            }
+        }
+
+        // FUNCTIONALITY: Nagpapakita ng dialog para sa "Jamel Info" button LAMANG
+        function showInfo() {
+            showModal('infoModal');
+        }
+
+        // FUNCTIONALITY: Loading screen at initialization
+        window.onload = function() {
+            const loader = document.getElementById('loading-screen');
+            const content = document.getElementById('content-wrapper');
+
+            closeModal('infoModal'); 
+
+            // 5-second delay to show the loading screen aesthetic
+            setTimeout(() => {
+                loader.style.opacity = 0;
+                // Wait for fade transition to finish
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                    content.classList.remove('hidden'); 
+                }, 500); 
+            }, 5000); 
+        };
+    </script>
+</body>
+</html>
+
